@@ -1,0 +1,139 @@
+/* ===============================================
+   Eco Bloom – Navigation Bar (navbar.css)
+   Professional, glass‑morphism, green theme
+   =============================================== */
+
+/* Import font (if not already in global styles) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* Reset default list styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background: rgba(10, 30, 25, 0.2);        /* semi‑transparent dark green */
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 32px rgba(0, 20, 10, 0.3);
+  border-bottom: 1px solid rgba(120, 220, 150, 0.25);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(145deg, #d4ffb0, #a0f0c0, #6fda9f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 8px #8fec9f80;
+}
+
+.logo i, .logo span {   /* in case you use an icon + text */
+  font-style: normal;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ebffec;
+  font-weight: 500;
+  padding: 0.5rem 1.1rem;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Optional icon styling inside links */
+.nav-links a i {
+  font-size: 1rem;
+  color: #b3f7c1;
+}
+
+.nav-links a:hover {
+  background: rgba(160, 240, 180, 0.2);
+  border-color: #8befb0;
+  box-shadow: 0 0 14px #8befb070;
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+/* Active page link */
+.nav-links .active a,
+.nav-links a.active {
+  background: rgba(120, 220, 150, 0.25);
+  border-color: #b0ffb0;
+  box-shadow: 0 0 14px #8befb070;
+}
+
+/* Special button style (e.g. Login/Register) */
+.nav-links .special a,
+.nav-links a.special {
+  background: linear-gradient(145deg, #1f4e3a, #1a6a3f);
+  border: 1px solid #a0f0a0;
+  color: #f0ffe6;
+  font-weight: 600;
+  box-shadow: 0 4px 10px #1f6e3a50;
+}
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+  .logo {
+    font-size: 1.6rem;
+  }
+  .nav-links {
+    gap: 0.5rem;
+  }
+  .nav-links a {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+  }
+}

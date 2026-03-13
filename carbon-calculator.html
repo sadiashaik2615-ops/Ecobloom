@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Bloom · Carbon Footprint Calculator</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0b1f1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ----- HEADER (same as main site) ----- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10, 30, 25, 0.2);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0, 20, 10, 0.3);
+      border-bottom: 1px solid rgba(120, 220, 150, 0.25);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #d4ffb0, #a0f0c0, #6fda9f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 8px #8fec9f80;
+    }
+    .logo i {
+      font-size: 2rem;
+      color: #c2f2a2;
+      filter: drop-shadow(0 0 6px #a0e680);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      color: #ebffec;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1.1rem;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a i {
+      font-size: 1rem;
+      color: #b3f7c1;
+    }
+    .nav-links a:hover {
+      background: rgba(160, 240, 180, 0.2);
+      border-color: #8befb0;
+      box-shadow: 0 0 14px #8befb070;
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+    .nav-links .active {
+      background: rgba(120, 220, 150, 0.25);
+      border-color: #b0ffb0;
+      box-shadow: 0 0 14px #8befb070;
+    }
+    .nav-links .special {
+      background: linear-gradient(145deg, #1f4e3a, #1a6a3f);
+      border: 1px solid #a0f0a0;
+      color: #f0ffe6;
+      font-weight: 600;
+      box-shadow: 0 4px 10px #1f6e3a50;
+    }
+
+    /* ----- MAIN CONTENT (calculator page) ----- */
+    .calculator-page {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 3rem;
+      background-image: url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?q=80&w=2070&auto=format&fit=crop'); /* green forest */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .calculator-page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 30% 30%, rgba(30, 90, 50, 0.5), rgba(0, 30, 10, 0.8));
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+
+    .calc-container {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    /* page header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .page-header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f5ffe0, #cbffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-shadow: 0 0 20px #1f6e3a;
+    }
+    .page-header h1 i {
+      font-size: 2.8rem;
+      color: #c2f2a2;
+      filter: drop-shadow(0 0 10px #b0f0b0);
+    }
+    .quote {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #e0ffe6;
+      margin-top: 0.5rem;
+      text-shadow: 0 2px 5px #0a2e1a;
+      border-left: 6px solid #b5ffb5;
+      display: inline-block;
+      padding-left: 1.5rem;
+    }
+
+    /* calculator card */
+    .calc-card {
+      background: rgba(20, 45, 35, 0.3);
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(150, 255, 170, 0.3);
+      border-radius: 3rem 1.5rem 3rem 1.5rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 30px 50px -20px black;
+    }
+
+    .input-group {
+      margin-bottom: 1.8rem;
+    }
+    .input-group label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #d0ffd0;
+    }
+    .input-group label i {
+      font-size: 1.4rem;
+      width: 2rem;
+      color: #b0ffb0;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #70d59070;
+      border-radius: 3rem;
+      font-size: 1.1rem;
+      color: white;
+      outline: none;
+      transition: 0.2s;
+    }
+    .input-group input:focus {
+      border-color: #b0ffb0;
+      box-shadow: 0 0 15px #90ee9070;
+    }
+    .input-group input::placeholder {
+      color: #b0ffd0a0;
+      font-weight: 300;
+    }
+
+    .calculate-btn {
+      text-align: center;
+      margin: 2rem 0 1rem;
+    }
+    button {
+      background: linear-gradient(145deg, #2d8b4a, #1b6733);
+      border: none;
+      color: white;
+      padding: 1rem 3rem;
+      border-radius: 4rem;
+      font-weight: 600;
+      font-size: 1.3rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      border: 1px solid #a0f0b0;
+      box-shadow: 0 8px 20px #1a4f2a;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button i {
+      font-size: 1.3rem;
+    }
+    button:hover {
+      background: linear-gradient(145deg, #3ea85e, #2b8f48);
+      transform: scale(1.05);
+      box-shadow: 0 8px 26px #2baf5a;
+    }
+
+    .result-box {
+      background: rgba(0, 30, 15, 0.5);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      margin: 1.5rem 0 0.5rem;
+      border: 1px dashed #90ee90;
+      text-align: center;
+    }
+    .result-box p {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .result-box span {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f0ffe0, #b0ffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .offset-tip {
+      background: #1d4a2e60;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin-top: 1.2rem;
+      border-left: 6px solid #90ee90;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .offset-tip i {
+      font-size: 2rem;
+      color: #b0ffb0;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      color: #c0ffd0;
+      font-size: 0.95rem;
+      text-shadow: 0 2px 4px #0d2e1a;
+    }
+
+    @media (max-width: 700px) {
+      .header {
+        padding: 0.8rem 1rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      .quote {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <i class="fas fa-seedling"></i> Eco Bloom
+  </div>
+  <nav class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-leaf"></i> About</a>
+    <a href="tips.html"><i class="fas fa-lightbulb"></i> Tips</a>
+    <a href="renewable.html"><i class="fas fa-lightbulb"></i>Renewable </a>
+    <a href="carbon-calculator.html"><i class="fas fa-lightbulb"></i>Carbon Calc</a>
+    <a href="feedback.html"><i class="fas fa-comment"></i> Feedback</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <button class="btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    <button class="btn-reg" id="registerBtn"><i class="fas fa-user-plus"></i> Register</button>
+  </nav>
+</header>
+
+<main class="calculator-page">
+  <div class="calc-container">
+    <div class="page-header">
+      <h1><i class="fas fa-calculator"></i> Carbon Footprint</h1>
+      <div class="quote">“save energy for better tomorrow”</div>
+    </div>
+
+    <div class="calc-card">
+      <!-- Electricity -->
+      <div class="input-group">
+        <label><i class="fas fa-bolt"></i> Monthly Electricity (kWh)</label>
+        <input type="number" id="electricity" placeholder="e.g. 300" value="300">
+      </div>
+
+      <!-- Natural Gas -->
+      <div class="input-group">
+        <label><i class="fas fa-fire"></i> Monthly Natural Gas (therms)</label>
+        <input type="number" id="gas" placeholder="e.g. 50" value="50">
+      </div>
+
+      <!-- Car mileage -->
+      <div class="input-group">
+        <label><i class="fas fa-car"></i> Weekly Car Mileage (miles)</label>
+        <input type="number" id="car" placeholder="e.g. 150" value="150">
+      </div>
+
+      <!-- Flights (short haul) -->
+      <div class="input-group">
+        <label><i class="fas fa-plane"></i> Flights per year (short haul)</label>
+        <input type="number" id="flights" placeholder="e.g. 2" value="2">
+      </div>
+
+      <div class="calculate-btn">
+        <button onclick="calculateCarbon()"><i class="fas fa-leaf"></i> Calculate Footprint</button>
+      </div>
+
+      <!-- Result area with special offset tip -->
+      <div class="result-box" id="resultBox" style="display: none;">
+        <p>Your estimated annual CO₂</p>
+        <p><span id="co2Value">0</span> kg CO₂</p>
+        <div class="offset-tip" id="offsetTip">
+          <i class="fas fa-tree"></i>
+          <span id="treeMessage">You would need X trees to offset this.</span>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <i class="fas fa-seedling"></i> knowledge is the first step to reduction
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  function calculateCarbon() {
+    // Get input values
+    const electricity = parseFloat(document.getElementById('electricity').value) || 0;
+    const gas = parseFloat(document.getElementById('gas').value) || 0;
+    const car = parseFloat(document.getElementById('car').value) || 0;
+    const flights = parseFloat(document.getElementById('flights').value) || 0;
+
+    // Rough emission factors (simplified for demo)
+    const ELECTRICITY_FACTOR = 0.233; // kg CO2 per kWh (global average)
+    const GAS_FACTOR = 5.3;           // kg CO2 per therm
+    const CAR_FACTOR = 0.404;          // kg CO2 per mile (avg car)
+    const FLIGHT_FACTOR = 200;          // kg CO2 per short-haul flight (approx)
+
+    // Monthly to annual calculations
+    const electricityAnnual = electricity * 12 * ELECTRICITY_FACTOR;
+    const gasAnnual = gas * 12 * GAS_FACTOR;
+    const carAnnual = car * 52 * CAR_FACTOR;
+    const flightsAnnual = flights * FLIGHT_FACTOR;
+
+    const totalCO2 = Math.round(electricityAnnual + gasAnnual + carAnnual + flightsAnnual);
+
+    // Display result
+    const resultBox = document.getElementById('resultBox');
+    const co2Span = document.getElementById('co2Value');
+    co2Span.textContent = totalCO2.toLocaleString();
+
+    // Special offset tip: number of trees needed (one tree absorbs ~20 kg CO2 per year)
+    const treesNeeded = Math.ceil(totalCO2 / 20);
+    document.getElementById('treeMessage').textContent = 
+      `You would need ${treesNeeded} tree${treesNeeded !== 1 ? 's' : ''} to absorb this CO₂ annually.`;
+
+    resultBox.style.display = 'block';
+  }
+
+  // Run once to show initial calculation (optional)
+  window.onload = function() {
+    calculateCarbon();
+  };
+</script>
+
+</body>
+</html>

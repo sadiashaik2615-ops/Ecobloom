@@ -1,0 +1,345 @@
+/* ==================================================
+   Eco Bloom – Global Styles
+   Professional, aesthetic, green theme
+   ================================================== */
+
+/* ----- Google Font & Reset ----- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #0b1f1a;        /* deep forest base */
+  color: #fff;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----- Typography ----- */
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #f5ffe0, #cbffb0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); }
+h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); }
+h3 { font-size: 1.5rem; }
+
+p {
+  font-weight: 300;
+  margin-bottom: 1rem;
+  color: #e0ffe6;
+}
+
+/* ----- Layout containers ----- */
+.section {
+  padding: 4rem 2rem;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+/* ----- Header (sticky, glass) ----- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(10, 30, 25, 0.2);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 32px rgba(0, 20, 10, 0.3);
+  border-bottom: 1px solid rgba(120, 220, 150, 0.25);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  background: linear-gradient(145deg, #d4ffb0, #a0f0c0, #6fda9f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 8px #8fec9f80;
+}
+
+.logo i {
+  font-size: 2rem;
+  color: #c2f2a2;
+  filter: drop-shadow(0 0 6px #a0e680);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-links a {
+  color: #ebffec;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1.1rem;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a i {
+  font-size: 1rem;
+  color: #b3f7c1;
+}
+
+.nav-links a:hover {
+  background: rgba(160, 240, 180, 0.2);
+  border-color: #8befb0;
+  box-shadow: 0 0 14px #8befb070;
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.nav-links .active {
+  background: rgba(120, 220, 150, 0.25);
+  border-color: #b0ffb0;
+  box-shadow: 0 0 14px #8befb070;
+}
+
+.nav-links .special {
+  background: linear-gradient(145deg, #1f4e3a, #1a6a3f);
+  border: 1px solid #a0f0a0;
+  color: #f0ffe6;
+  font-weight: 600;
+  box-shadow: 0 4px 10px #1f6e3a50;
+}
+
+/* ----- Cards (glass morphism) ----- */
+.card, .glass-card {
+  background: rgba(20, 45, 35, 0.3);
+  backdrop-filter: blur(16px) saturate(200%);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(150, 255, 170, 0.25);
+  border-radius: 2.5rem 1.2rem 2.5rem 1.2rem;
+  padding: 2rem 1.8rem;
+  box-shadow: 0 30px 40px -20px black;
+  transition: transform 0.3s ease, box-shadow 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 30px 50px #00000060, 0 0 0 2px rgba(160, 255, 180, 0.3);
+}
+
+/* Card background image effect (used for category cards) */
+.card.with-bg::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.1;
+  transition: opacity 0.4s, transform 0.5s;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.card.with-bg:hover::after {
+  opacity: 0.25;
+  transform: scale(1.08);
+}
+
+.card-icon {
+  font-size: 2.8rem;
+  color: #c8ffb0;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 8px #a0f0b0);
+}
+
+/* ----- Forms & Inputs (matches your original selectors) ----- */
+input, textarea, select {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 1rem 0;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #70d59070;
+  border-radius: 3rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: white;
+  outline: none;
+  transition: 0.2s;
+}
+
+textarea {
+  border-radius: 2rem;
+  resize: vertical;
+  min-height: 120px;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #b0ffb0;
+  box-shadow: 0 0 15px #90ee9070;
+}
+
+input::placeholder, textarea::placeholder, select::placeholder {
+  color: #b0ffd0a0;
+  font-weight: 300;
+}
+
+/* ----- Buttons (matches your original selector) ----- */
+button, .button {
+  background: linear-gradient(145deg, #2d8b4a, #1b6733);
+  border: none;
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 4rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  border: 1px solid #a0f0b0;
+  box-shadow: 0 8px 20px #1a4f2a;
+  transition: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+button:hover, .button:hover {
+  background: linear-gradient(145deg, #3ea85e, #2b8f48);
+  transform: scale(1.02);
+  box-shadow: 0 8px 26px #2baf5a;
+}
+
+button i, .button i {
+  font-size: 1.2rem;
+}
+
+/* ----- Quotes & special text ----- */
+.quote {
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #e0ffe6;
+  border-left: 6px solid #b5ffb5;
+  padding-left: 1.5rem;
+  margin: 1.5rem 0;
+  text-shadow: 0 2px 5px #0a2e1a;
+}
+
+/* ----- Grids for cards (tips, renewable, etc.) ----- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+/* ----- Page headers with background overlay ----- */
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-header h1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.page-header .quote {
+  display: inline-block;
+  border-left: 6px solid #b5ffb5;
+}
+
+/* ----- Background overlay utility (for sections with background images) ----- */
+.overlay {
+  position: relative;
+  z-index: 1;
+}
+
+.overlay::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at 30% 30%, rgba(30, 90, 50, 0.5), rgba(0, 30, 10, 0.8));
+  backdrop-filter: blur(3px);
+  z-index: -1;
+}
+
+/* ----- Footer note (small green line) ----- */
+.footer-note {
+  text-align: center;
+  margin-top: 2rem;
+  color: #c0ffd0;
+  font-size: 0.95rem;
+  text-shadow: 0 2px 4px #0d2e1a;
+}
+
+.footer-note i {
+  margin-right: 6px;
+}
+
+/* ----- Responsive adjustments ----- */
+@media (max-width: 700px) {
+  .header {
+    padding: 0.8rem 1rem;
+  }
+  .logo {
+    font-size: 1.6rem;
+  }
+  .nav-links a {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  .section {
+    padding: 2rem 1rem;
+  }
+  h1 {
+    font-size: 2.2rem;
+  }
+  .quote {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  input, textarea {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,234 @@
+/* ===============================================
+   Eco Bloom – Footer (footer.css)
+   Professional, glass‑morphism, green theme
+   =============================================== */
+
+/* Import font (if not already in global styles) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.footer {
+  background: rgba(10, 30, 25, 0.3);        /* deep green with transparency */
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(120, 220, 150, 0.25);
+  box-shadow: 0 -8px 32px rgba(0, 20, 10, 0.2);
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 3rem 2rem 1.5rem;
+  margin-top: auto;                          /* for sticky footer */
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Footer columns */
+.footer-col {
+  flex: 1 1 250px;
+  min-width: 200px;
+}
+
+.footer-col h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(145deg, #d4ffb0, #a0f0c0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.footer-col p {
+  font-weight: 300;
+  line-height: 1.6;
+  color: #e0ffe6;
+  margin-bottom: 1rem;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(145deg, #d4ffb0, #a0f0c0, #6fda9f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+}
+
+.footer-logo i {
+  font-size: 2.2rem;
+  color: #c2f2a2;
+  filter: drop-shadow(0 0 8px #a0e680);
+}
+
+.footer-quote {
+  font-size: 1.2rem;
+  font-style: italic;
+  border-left: 4px solid #b5ffb5;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: #d0ffd0;
+}
+
+/* Footer links list */
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+  color: #ebffec;
+  text-decoration: none;
+  font-weight: 400;
+  transition: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links a i {
+  font-size: 0.9rem;
+  color: #b3f7c1;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  transform: translateX(5px);
+  text-shadow: 0 0 8px #b0ffb0;
+}
+
+/* Social icons */
+.social-links {
+  display: flex;
+  gap: 1.2rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  color: #d0ffd0;
+  font-size: 1.8rem;
+  transition: 0.2s;
+  display: inline-flex;
+}
+
+.social-links a:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+  text-shadow: 0 0 15px #a0f0b0;
+}
+
+/* Newsletter signup (optional) */
+.newsletter-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.newsletter-input input {
+  flex: 1 1 180px;
+  padding: 0.8rem 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #70d59070;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  color: white;
+  outline: none;
+}
+
+.newsletter-input input:focus {
+  border-color: #b0ffb0;
+  box-shadow: 0 0 10px #90ee9070;
+}
+
+.newsletter-input input::placeholder {
+  color: #b0ffd0a0;
+}
+
+.newsletter-input button {
+  background: linear-gradient(145deg, #2d8b4a, #1b6733);
+  border: none;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid #a0f0b0;
+  transition: 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.newsletter-input button:hover {
+  background: linear-gradient(145deg, #3ea85e, #2b8f48);
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px #2baf5a;
+}
+
+/* Footer bottom (copyright) */
+.footer-bottom {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(120, 220, 150, 0.2);
+  font-size: 0.9rem;
+  color: #c0ffd0;
+}
+
+.footer-bottom i {
+  margin: 0 4px;
+  color: #b0ffb0;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .footer {
+    padding: 2rem 1rem 1rem;
+  }
+  .footer-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .footer-col {
+    text-align: center;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .footer-links li {
+    margin-bottom: 0;
+  }
+  .footer-links a:hover {
+    transform: translateY(-2px);
+  }
+  .social-links {
+    justify-content: center;
+  }
+  .newsletter-input {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Bloom · Renewable Energy</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0b1f1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ----- HEADER (same as main site) ----- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10, 30, 25, 0.2);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0, 20, 10, 0.3);
+      border-bottom: 1px solid rgba(120, 220, 150, 0.25);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #d4ffb0, #a0f0c0, #6fda9f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 8px #8fec9f80;
+    }
+    .logo i {
+      font-size: 2rem;
+      color: #c2f2a2;
+      filter: drop-shadow(0 0 6px #a0e680);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      color: #ebffec;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1.1rem;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a i {
+      font-size: 1rem;
+      color: #b3f7c1;
+    }
+    .nav-links a:hover {
+      background: rgba(160, 240, 180, 0.2);
+      border-color: #8befb0;
+      box-shadow: 0 0 14px #8befb070;
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+    .nav-links .active {
+      background: rgba(120, 220, 150, 0.25);
+      border-color: #b0ffb0;
+      box-shadow: 0 0 14px #8befb070;
+    }
+    .nav-links .special {
+      background: linear-gradient(145deg, #1f4e3a, #1a6a3f);
+      border: 1px solid #a0f0a0;
+      color: #f0ffe6;
+      font-weight: 600;
+      box-shadow: 0 4px 10px #1f6e3a50;
+    }
+
+    /* ----- MAIN CONTENT (renewable page) ----- */
+    .renewable-page {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 3rem;
+      background-image: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop'); /* green leaf background */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .renewable-page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(40, 100, 60, 0.5), rgba(0, 40, 20, 0.8));
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      width: 100%;
+    }
+
+    /* page header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .page-header h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f5ffe0, #cbffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-shadow: 0 0 20px #1f6e3a;
+    }
+    .page-header h1 i {
+      font-size: 3rem;
+      color: #c2f2a2;
+      filter: drop-shadow(0 0 10px #b0f0b0);
+    }
+    .quote {
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #e0ffe6;
+      margin-top: 0.5rem;
+      text-shadow: 0 2px 5px #0a2e1a;
+      border-left: 6px solid #b5ffb5;
+      display: inline-block;
+      padding-left: 1.5rem;
+    }
+
+    /* renewable cards grid */
+    .renewable-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .energy-card {
+      background: rgba(20, 45, 35, 0.3);
+      backdrop-filter: blur(16px) saturate(200%);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(150, 255, 170, 0.25);
+      border-radius: 2.5rem 1.2rem 2.5rem 1.2rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 30px 40px -20px black;
+      transition: transform 0.3s ease, box-shadow 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* image effect: background photo with overlay */
+    .energy-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      transition: opacity 0.4s, transform 0.5s;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: inherit;
+    }
+
+    /* unique background images per energy type */
+    .energy-card.solar::after {
+      background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a9b4?q=80&w=2072&auto=format&fit=crop'); /* solar panels */
+    }
+    .energy-card.wind::after {
+      background-image: url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1974&auto=format&fit=crop'); /* wind turbines */
+    }
+    .energy-card.hydro::after {
+      background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf1d5e1e?q=80&w=2070&auto=format&fit=crop'); /* water / dam */
+    }
+    .energy-card.geo::after {
+      background-image: url('https://images.unsplash.com/photo-1583425429979-2b4f7a6ef3a3?q=80&w=1974&auto=format&fit=crop'); /* geothermal steam */
+    }
+    .energy-card.bio::after {
+      background-image: url('https://images.unsplash.com/photo-1524312324673-d8e7d9e3a7c4?q=80&w=1974&auto=format&fit=crop'); /* biomass */
+    }
+    .energy-card.tidal::after {
+      background-image: url('https://images.unsplash.com/photo-1624397640493-e0f6d1ea5c79?q=80&w=1974&auto=format&fit=crop'); /* ocean waves */
+    }
+
+    .energy-card:hover::after {
+      opacity: 0.25;
+      transform: scale(1.08);
+    }
+
+    .energy-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 50px #00000060, 0 0 0 2px rgba(160, 255, 180, 0.3);
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      color: #c8ffb0;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 8px #a0f0b0);
+    }
+
+    .energy-card h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #f0ffe0, #c0ffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .energy-card p {
+      font-weight: 300;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .energy-stats {
+      list-style: none;
+      margin-top: 1.2rem;
+      border-top: 1px dashed rgba(200, 255, 200, 0.3);
+      padding-top: 1rem;
+    }
+    .energy-stats li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+    .energy-stats li i {
+      color: #b3ffb3;
+      width: 1.5rem;
+    }
+
+    /* hidden extra cards */
+    .hidden-cards {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .show-more-btn {
+      text-align: center;
+      margin: 3rem 0 1rem;
+    }
+    button {
+      background: linear-gradient(145deg, #2d8b4a, #1b6733);
+      border: none;
+      color: white;
+      padding: 1rem 3rem;
+      border-radius: 4rem;
+      font-weight: 600;
+      font-size: 1.3rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      border: 1px solid #a0f0b0;
+      box-shadow: 0 8px 20px #1a4f2a;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button i {
+      font-size: 1.3rem;
+    }
+    button:hover {
+      background: linear-gradient(145deg, #3ea85e, #2b8f48);
+      transform: scale(1.05);
+      box-shadow: 0 8px 26px #2baf5a;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      color: #c0ffd0;
+      font-size: 0.95rem;
+      text-shadow: 0 2px 4px #0d2e1a;
+    }
+
+    @media (max-width: 700px) {
+      .header {
+        padding: 0.8rem 1rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      .page-header h1 {
+        font-size: 2.4rem;
+      }
+      .quote {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <i class="fas fa-seedling"></i> Eco Bloom
+  </div>
+  <nav class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-leaf"></i> About</a>
+    <a href="tips.html"><i class="fas fa-lightbulb"></i> Tips</a>
+    <a href="renewable.html"><i class="fas fa-envelope"></i>Renewable</a>
+    <a href="carbon-calculator.html"><i class="fas fa-lightbulb"></i>Carbon Calc</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="feedback.html"><i class="fas fa-comment"></i> Feedback</a>
+    <button class="btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    <button class="btn-reg" id="registerBtn"><i class="fas fa-user-plus"></i> Register</button>
+  </nav>
+</header>
+
+<main class="renewable-page">
+  <div class="content-wrapper">
+    <div class="page-header">
+      <h1><i class="fas fa-solar-panel"></i> Renewable Energy <i class="fas fa-wind"></i></h1>
+      <div class="quote">“save energy for better tomorrow”</div>
+    </div>
+
+    <!-- visible renewable cards (original three + maybe one extra? but we keep three to match original) -->
+    <div class="renewable-grid" id="visibleCards">
+      <!-- Solar -->
+      <div class="energy-card solar">
+        <div class="card-icon"><i class="fas fa-sun"></i></div>
+        <h2>☀️ Solar Energy</h2>
+        <p>Solar panels convert sunlight into electricity. Perfect for homes and businesses.</p>
+        <ul class="energy-stats">
+          <li><i class="fas fa-chart-line"></i> Cost reduced by 70% since 2010</li>
+          <li><i class="fas fa-globe"></i> 720 GW installed worldwide</li>
+        </ul>
+      </div>
+      <!-- Wind -->
+      <div class="energy-card wind">
+        <div class="card-icon"><i class="fas fa-wind"></i></div>
+        <h2>💨 Wind Energy</h2>
+        <p>Wind turbines generate electricity using wind power. Onshore & offshore farms.</p>
+        <ul class="energy-stats">
+          <li><i class="fas fa-chart-line"></i> 743 GW global capacity</li>
+          <li><i class="fas fa-tree"></i> Minimal land impact</li>
+        </ul>
+      </div>
+      <!-- Hydropower -->
+      <div class="energy-card hydro">
+        <div class="card-icon"><i class="fas fa-water"></i></div>
+        <h2>🌊 Hydropower</h2>
+        <p>Hydropower plants generate electricity from flowing water. Reliable and mature.</p>
+        <ul class="energy-stats">
+          <li><i class="fas fa-chart-line"></i> 1,330 GW largest renewable source</li>
+          <li><i class="fas fa-dam"></i> Pumped storage for grid stability</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- hidden extra renewables (geothermal, biomass, tidal) -->
+    <div class="hidden-cards" id="hiddenCards">
+      <!-- Geothermal -->
+      <div class="energy-card geo">
+        <div class="card-icon"><i class="fas fa-volcano"></i></div>
+        <h2>🌋 Geothermal</h2>
+        <p>Heat from the earth's core generates clean, continuous power.</p>
+        <ul class="energy-stats">
+          <li><i class="fas fa-chart-line"></i> 16 GW installed</li>
+          <li><i class="fas fa-clock"></i> 24/7 baseload energy</li>
+        </ul>
+      </div>
+      <!-- Biomass -->
+      <div class="energy-card bio">
+        <div class="card-icon"><i class="fas fa-tree"></i></div>
+        <h2>🌱 Biomass</h2>
+        <p>Organic materials like wood, waste, and algae converted to energy.</p>
+        <ul class="energy-stats">
+          <li><i class="fas fa-chart-line"></i> 140 GW worldwide</li>
+          <li><i class="fas fa-recycle"></i> Uses agricultural waste</li>
+        </ul>
+      </div>
+      <!-- Tidal / Ocean -->
+      <div class="energy-card tidal">
+        <div class="card-icon"><i class="fas fa-water"></i></div>
+        <h2>🌊 Tidal Energy</h2>
+        <p>Harnesses the power of ocean tides and currents – predictable and powerful.</p>
+        <ul class="energy-stats">
+          <li><i class="fas fa-chart-line"></i> Emerging technology</li>
+          <li><i class="fas fa-fish"></i> Minimal emissions</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Show More button -->
+    <div class="show-more-btn">
+      <button id="showMoreBtn" onclick="toggleRenewables()"><i class="fas fa-plus-circle"></i> Show More Sources</button>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-seedling"></i> clean energy for a blooming planet
+    </div>
+  </div>
+</main>
+
+<!-- JavaScript for toggle -->
+<script>
+  function toggleRenewables() {
+    const hidden = document.getElementById('hiddenCards');
+    const btn = document.getElementById('showMoreBtn');
+    if (hidden.style.display === 'grid') {
+      hidden.style.display = 'none';
+      btn.innerHTML = '<i class="fas fa-plus-circle"></i> Show More Sources';
+    } else {
+      hidden.style.display = 'grid';
+      btn.innerHTML = '<i class="fas fa-minus-circle"></i> Show Less Sources';
+    }
+  }
+  // initial hidden
+  document.getElementById('hiddenCards').style.display = 'none';
+</script>
+
+<!-- ensure extra cards have the correct background image classes (already in html) -->
+</body>
+</html>

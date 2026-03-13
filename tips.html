@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Bloom · Energy Saving Tips</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0b1f1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ----- HEADER (same as main site) ----- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10, 30, 25, 0.2);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0, 20, 10, 0.3);
+      border-bottom: 1px solid rgba(120, 220, 150, 0.25);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #d4ffb0, #a0f0c0, #6fda9f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 8px #8fec9f80;
+    }
+    .logo i {
+      font-size: 2rem;
+      color: #c2f2a2;
+      filter: drop-shadow(0 0 6px #a0e680);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      color: #ebffec;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1.1rem;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a i {
+      font-size: 1rem;
+      color: #b3f7c1;
+    }
+    .nav-links a:hover {
+      background: rgba(160, 240, 180, 0.2);
+      border-color: #8befb0;
+      box-shadow: 0 0 14px #8befb070;
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+    .nav-links .active {
+      background: rgba(120, 220, 150, 0.25);
+      border-color: #b0ffb0;
+      box-shadow: 0 0 14px #8befb070;
+    }
+    .nav-links .special {
+      background: linear-gradient(145deg, #1f4e3a, #1a6a3f);
+      border: 1px solid #a0f0a0;
+      color: #f0ffe6;
+      font-weight: 600;
+      box-shadow: 0 4px 10px #1f6e3a50;
+    }
+
+    /* ----- MAIN CONTENT (tips page) ----- */
+    .tips-page {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 3rem;
+      background-image: url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1974&auto=format&fit=crop'); /* wind/solar background */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .tips-page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 10% 30%, rgba(50, 120, 70, 0.4), rgba(0, 30, 15, 0.7));
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+
+    .tips-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      width: 100%;
+    }
+
+    /* header inside content */
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .page-header h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f5ffe0, #cbffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-shadow: 0 0 20px #1f6e3a;
+    }
+    .page-header h1 i {
+      font-size: 3rem;
+      color: #c2f2a2;
+      filter: drop-shadow(0 0 10px #b0f0b0);
+    }
+    .quote {
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #e0ffe6;
+      margin-top: 0.5rem;
+      text-shadow: 0 2px 5px #0a2e1a;
+      border-left: 6px solid #b5ffb5;
+      display: inline-block;
+      padding-left: 1.5rem;
+    }
+
+    /* categories grid (image effect cards) */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .category-card {
+      background: rgba(20, 45, 35, 0.3);
+      backdrop-filter: blur(16px) saturate(200%);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(150, 255, 170, 0.25);
+      border-radius: 2.5rem 1.2rem 2.5rem 1.2rem;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 30px 40px -20px black;
+      transition: transform 0.3s ease, box-shadow 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* image effect: subtle background icon + hover zoom */
+    .category-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      transition: opacity 0.4s, transform 0.5s;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: inherit;
+    }
+
+    /* unique image per category (using Font Awesome as pattern, but we can embed via style) */
+    .category-card.lighting::after {
+      background-image: url('https://images.unsplash.com/photo-1556905200-00333c9c1f2a?q=80&w=1974&auto=format&fit=crop'); /* lightbulb */
+    }
+    .category-card.appliances::after {
+      background-image: url('https://images.unsplash.com/photo-1584269220454-79d1cc695f63?q=80&w=2070&auto=format&fit=crop'); /* energy star appliance */
+    }
+    .category-card.transport::after {
+      background-image: url('https://images.unsplash.com/photo-1474487548417-7815ec34b63e?q=80&w=2020&auto=format&fit=crop'); /* bike/bus */
+    }
+    .category-card.renewable::after {
+      background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a9b4?q=80&w=2072&auto=format&fit=crop'); /* solar panels */
+    }
+    .category-card.water::after {
+      background-image: url('https://images.unsplash.com/photo-1581244277943-fe4a9c777190?q=80&w=1976&auto=format&fit=crop'); /* water drop */
+    }
+    .category-card.habits::after {
+      background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013&auto=format&fit=crop'); /* habits/leaf */
+    }
+
+    .category-card:hover::after {
+      opacity: 0.25;
+      transform: scale(1.08);
+    }
+
+    .category-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 50px #00000060, 0 0 0 2px rgba(160, 255, 180, 0.3);
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      color: #c8ffb0;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 8px #a0f0b0);
+    }
+
+    .category-card h2 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(to right, #f0ffe0, #c0ffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tips-list {
+      list-style: none;
+    }
+    .tips-list li {
+      margin-bottom: 0.8rem;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed rgba(200, 255, 200, 0.2);
+      padding-bottom: 0.5rem;
+    }
+    .tips-list li i {
+      color: #b3ffb3;
+      width: 1.8rem;
+      font-size: 1.2rem;
+    }
+
+    /* hidden categories (initially hidden) */
+    .hidden-categories {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .show-more-btn {
+      text-align: center;
+      margin: 3rem 0 1rem;
+    }
+    button {
+      background: linear-gradient(145deg, #2d8b4a, #1b6733);
+      border: none;
+      color: white;
+      padding: 1rem 3rem;
+      border-radius: 4rem;
+      font-weight: 600;
+      font-size: 1.3rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      border: 1px solid #a0f0b0;
+      box-shadow: 0 8px 20px #1a4f2a;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button i {
+      font-size: 1.3rem;
+    }
+    button:hover {
+      background: linear-gradient(145deg, #3ea85e, #2b8f48);
+      transform: scale(1.05);
+      box-shadow: 0 8px 26px #2baf5a;
+    }
+
+    /* footer note */
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      color: #c0ffd0;
+      font-size: 0.95rem;
+      text-shadow: 0 2px 4px #0d2e1a;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .header {
+        padding: 0.8rem 1rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      .page-header h1 {
+        font-size: 2.4rem;
+      }
+      .quote {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <i class="fas fa-seedling"></i> Eco Bloom
+  </div>
+  <nav class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-leaf"></i> About</a>
+    <a href="tips.html" class="active"><i class="fas fa-lightbulb"></i> Tips</a>
+    <a href="renewable.html">Renewable</a>
+    <a href="carbon-calculator.html"><i class="fas fa-lightbulb"></i>Carbon Calc</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="feedback.html"><i class="fas fa-comment"></i> Feedback</a>
+    <button class="btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    <button class="btn-reg" id="registerBtn"><i class="fas fa-user-plus"></i> Register</button>
+  </nav>
+</header>
+
+<main class="tips-page">
+  <div class="tips-container">
+    <div class="page-header">
+      <h1><i class="fas fa-bolt"></i> Energy Saving Tips <i class="fas fa-leaf"></i></h1>
+      <div class="quote">“save energy for better tomorrow”</div>
+    </div>
+
+    <!-- visible categories (initial) -->
+    <div class="categories-grid" id="visibleCategories">
+      <!-- LIGHTING -->
+      <div class="category-card lighting">
+        <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+        <h2>💡 Lighting</h2>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Turn off lights when leaving a room</li>
+          <li><i class="fas fa-check-circle"></i> Replace with LED bulbs</li>
+          <li><i class="fas fa-check-circle"></i> Use motion sensors in corridors</li>
+        </ul>
+      </div>
+      <!-- APPLIANCES -->
+      <div class="category-card appliances">
+        <div class="card-icon"><i class="fas fa-tv"></i></div>
+        <h2>🔌 Appliances</h2>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Choose ENERGY STAR rated</li>
+          <li><i class="fas fa-check-circle"></i> Unplug idle electronics</li>
+          <li><i class="fas fa-check-circle"></i> Run full loads in dishwasher/washer</li>
+        </ul>
+      </div>
+      <!-- TRANSPORT -->
+      <div class="category-card transport">
+        <div class="card-icon"><i class="fas fa-bus"></i></div>
+        <h2>🚲 Transport</h2>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Use public transport</li>
+          <li><i class="fas fa-check-circle"></i> Carpool or bike to work</li>
+          <li><i class="fas fa-check-circle"></i> Maintain proper tyre pressure</li>
+        </ul>
+      </div>
+      <!-- RENEWABLE -->
+      <div class="category-card renewable">
+        <div class="card-icon"><i class="fas fa-solar-panel"></i></div>
+        <h2>☀️ Renewable</h2>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Install solar panels</li>
+          <li><i class="fas fa-check-circle"></i> Switch to green energy provider</li>
+          <li><i class="fas fa-check-circle"></i> Solar water heaters</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- hidden categories (loaded on button click) -->
+    <div class="hidden-categories" id="hiddenCategories">
+      <!-- WATER & HEATING -->
+      <div class="category-card water">
+        <div class="card-icon"><i class="fas fa-water"></i></div>
+        <h2>💧 Water & Heating</h2>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Fix dripping taps</li>
+          <li><i class="fas fa-check-circle"></i> Insulate water heater</li>
+          <li><i class="fas fa-check-circle"></i> Take shorter showers</li>
+        </ul>
+      </div>
+      <!-- DAILY HABITS -->
+      <div class="category-card habits">
+        <div class="card-icon"><i class="fas fa-clock"></i></div>
+        <h2>🌱 Daily Habits</h2>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Air-dry clothes</li>
+          <li><i class="fas fa-check-circle"></i> Use natural light</li>
+          <li><i class="fas fa-check-circle"></i> Adjust thermostat by 1°C</li>
+        </ul>
+      </div>
+      <!-- SMART TECH -->
+      <div class="category-card smart">
+        <div class="card-icon"><i class="fas fa-microchip"></i></div>
+        <h2>📱 Smart Tech</h2>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Install smart thermostats</li>
+          <li><i class="fas fa-check-circle"></i> Use power strips</li>
+          <li><i class="fas fa-check-circle"></i> Energy monitoring apps</li>
+        </ul>
+      </div>
+      <!-- INSULATION -->
+      <div class="category-card insulation">
+        <div class="card-icon"><i class="fas fa-home"></i></div>
+        <h2>🏠 Insulation</h2>
+        <ul class="tips-list">
+          <li><i class="fas fa-check-circle"></i> Seal windows & doors</li>
+          <li><i class="fas fa-check-circle"></i> Add attic insulation</li>
+          <li><i class="fas fa-check-circle"></i> Use thermal curtains</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Show more button -->
+    <div class="show-more-btn">
+      <button id="showMoreBtn" onclick="showMoreTips()"><i class="fas fa-plus-circle"></i> Show More Tips</button>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-seedling"></i> every small step blooms into a greener tomorrow
+    </div>
+  </div>
+</main>
+
+<!-- JavaScript for showing more tips -->
+<script>
+  function showMoreTips() {
+    const hiddenDiv = document.getElementById('hiddenCategories');
+    const btn = document.getElementById('showMoreBtn');
+
+    if (hiddenDiv.style.display === 'grid') {
+      // if already visible, we could hide, but we want show once? let's keep expand only.
+      // For simplicity, we'll make it toggle, but better to show more and disable button.
+      hiddenDiv.style.display = 'none';
+      btn.innerHTML = '<i class="fas fa-plus-circle"></i> Show More Tips';
+    } else {
+      hiddenDiv.style.display = 'grid';
+      btn.innerHTML = '<i class="fas fa-minus-circle"></i> Show Less Tips';
+    }
+  }
+
+  // Initially hide the extra categories
+  document.getElementById('hiddenCategories').style.display = 'none';
+
+  // Optional: you can add more tips dynamically or via data
+  // But we already preload hidden categories.
+</script>
+
+<!-- extra style for the .smart and .insulation cards (background images) -->
+<style>
+  .category-card.smart::after {
+    background-image: url('https://images.unsplash.com/photo-1558002038-1055e2eae1d7?q=80&w=2070&auto=format&fit=crop'); /* smart home */
+    opacity: 0.08;
+  }
+  .category-card.insulation::after {
+    background-image: url('https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?q=80&w=1974&auto=format&fit=crop'); /* insulation */
+  }
+  .category-card.water::after {
+    background-image: url('https://images.unsplash.com/photo-1581244277943-fe4a9c777190?q=80&w=1976&auto=format&fit=crop');
+  }
+  .category-card.habits::after {
+    background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013&auto=format&fit=crop');
+  }
+  .category-card.smart::after, 
+  .category-card.insulation::after,
+  .category-card.water::after,
+  .category-card.habits::after {
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+  }
+</style>
+
+</body>
+</html>

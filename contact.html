@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Bloom · Contact Us</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0b1f1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ----- HEADER (same as main site) ----- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10, 30, 25, 0.2);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0, 20, 10, 0.3);
+      border-bottom: 1px solid rgba(120, 220, 150, 0.25);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(145deg, #d4ffb0, #a0f0c0, #6fda9f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 8px #8fec9f80;
+    }
+    .logo i {
+      font-size: 2rem;
+      color: #c2f2a2;
+      filter: drop-shadow(0 0 6px #a0e680);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      color: #ebffec;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1.1rem;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a i {
+      font-size: 1rem;
+      color: #b3f7c1;
+    }
+    .nav-links a:hover {
+      background: rgba(160, 240, 180, 0.2);
+      border-color: #8befb0;
+      box-shadow: 0 0 14px #8befb070;
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+    .nav-links .active {
+      background: rgba(120, 220, 150, 0.25);
+      border-color: #b0ffb0;
+      box-shadow: 0 0 14px #8befb070;
+    }
+    .nav-links .special {
+      background: linear-gradient(145deg, #1f4e3a, #1a6a3f);
+      border: 1px solid #a0f0a0;
+      color: #f0ffe6;
+      font-weight: 600;
+      box-shadow: 0 4px 10px #1f6e3a50;
+    }
+
+    /* ----- MAIN CONTACT PAGE ----- */
+    .contact-page {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem 3rem;
+      background-image: url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1964&auto=format&fit=crop'); /* forest */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .contact-page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(40, 100, 60, 0.5), rgba(0, 40, 20, 0.8));
+      backdrop-filter: blur(3px);
+      z-index: 0;
+    }
+
+    .contact-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    /* page header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f5ffe0, #cbffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-shadow: 0 0 20px #1f6e3a;
+    }
+    .page-header h1 i {
+      font-size: 3rem;
+      color: #c2f2a2;
+      filter: drop-shadow(0 0 10px #b0f0b0);
+    }
+    .quote {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #e0ffe6;
+      margin-top: 0.5rem;
+      text-shadow: 0 2px 5px #0a2e1a;
+      border-left: 6px solid #b5ffb5;
+      display: inline-block;
+      padding-left: 1.5rem;
+    }
+
+    /* contact card (two columns) */
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: rgba(20, 45, 35, 0.25);
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(150, 255, 170, 0.3);
+      border-radius: 3rem 1.5rem 3rem 1.5rem;
+      padding: 2.5rem;
+      box-shadow: 0 30px 50px -20px black;
+    }
+
+    /* left column: contact info */
+    .info-col h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #f0ffe0, #c0ffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .info-col p {
+      font-weight: 300;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .contact-details {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+    .contact-details li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+    }
+    .contact-details li i {
+      width: 2rem;
+      font-size: 1.5rem;
+      color: #b0ffb0;
+    }
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .social-links a {
+      color: #d0ffd0;
+      font-size: 1.8rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #ffffff;
+      transform: scale(1.1);
+      text-shadow: 0 0 15px #a0f0b0;
+    }
+
+    /* right column: form */
+    .form-col h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #f0ffe0, #c0ffb0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #70d59070;
+      border-radius: 3rem;
+      font-size: 1rem;
+      color: white;
+      outline: none;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+    .input-group textarea {
+      border-radius: 2rem;
+      resize: vertical;
+      min-height: 120px;
+    }
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: #b0ffb0;
+      box-shadow: 0 0 15px #90ee9070;
+    }
+    .input-group input::placeholder,
+    .input-group textarea::placeholder {
+      color: #b0ffd0a0;
+      font-weight: 300;
+    }
+
+    button {
+      background: linear-gradient(145deg, #2d8b4a, #1b6733);
+      border: none;
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 4rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      border: 1px solid #a0f0b0;
+      box-shadow: 0 8px 20px #1a4f2a;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button i {
+      font-size: 1.2rem;
+    }
+    button:hover {
+      background: linear-gradient(145deg, #3ea85e, #2b8f48);
+      transform: scale(1.05);
+      box-shadow: 0 8px 26px #2baf5a;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      color: #c0ffd0;
+      font-size: 0.95rem;
+      text-shadow: 0 2px 4px #0d2e1a;
+    }
+
+    @media (max-width: 800px) {
+      .contact-card {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .header {
+        padding: 0.8rem 1rem;
+      }
+      .logo {
+        font-size: 1.6rem;
+      }
+      .page-header h1 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <i class="fas fa-seedling"></i> Eco Bloom
+  </div>
+  <nav class="nav-links">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="about.html"><i class="fas fa-leaf"></i> About</a>
+    <a href="tips.html"><i class="fas fa-lightbulb"></i> Tips</a>
+    <a href="carbon-calculator.html"><i class="fas fa-lightbulb"></i>Carbon Calc</a>
+    <a href="feedback.html"><i class="fas fa-comment"></i> Feedback</a>
+    <a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a>
+    <button class="btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    <button class="btn-reg" id="registerBtn"><i class="fas fa-user-plus"></i> Register</button>
+  </nav>
+</header>
+
+<main class="contact-page">
+  <div class="contact-container">
+    <div class="page-header">
+      <h1><i class="fas fa-paper-plane"></i> Contact Us</h1>
+      <div class="quote">“save energy for better tomorrow”</div>
+    </div>
+
+    <div class="contact-card">
+      <!-- LEFT COLUMN: INFO -->
+      <div class="info-col">
+        <h2>🌿 Get in touch</h2>
+        <p>Have questions about energy conservation, renewable solutions, or want to collaborate? We’d love to hear from you.</p>
+        <ul class="contact-details">
+          <li><i class="fas fa-map-marker-alt"></i> Eco Bloom HQ, 123 Green Street, Earth</li>
+          <li><i class="fas fa-phone-alt"></i> +1 (800) 555-0199</li>
+          <li><i class="fas fa-envelope"></i> hello@ecobloom.org</li>
+          <li><i class="fas fa-clock"></i> Mon-Fri 9:00 – 18:00</li>
+        </ul>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: FORM -->
+      <div class="form-col">
+        <h2>📝 Send a message</h2>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="input-group">
+            <input type="text" id="name" placeholder="Your name" required>
+          </div>
+          <div class="input-group">
+            <input type="email" id="email" placeholder="Email address" required>
+          </div>
+          <div class="input-group">
+            <input type="text" id="subject" placeholder="Subject">
+          </div>
+          <div class="input-group">
+            <textarea id="message" placeholder="Your message..." required></textarea>
+          </div>
+          <button type="submit"><i class="fas fa-feather"></i> Send message</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-seedling"></i> We usually respond within 24 hours
+    </div>
+  </div>
+</main>
+
+<script>
+  function handleSubmit(event) {
+    event.preventDefault();  // prevent actual form submission
+    // Simple success feedback
+    alert('Thank you for contacting Eco Bloom! We’ll get back to you soon. 🌱');
+    // Optionally reset the form
+    document.getElementById('contactForm').reset();
+  }
+</script>
+
+</body>
+</html><script src="js/contact.js"></script>
